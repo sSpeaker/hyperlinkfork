@@ -21,7 +21,7 @@ SDK = Path("/opt/android-sdk")
 BT = SDK / "build-tools/35.0.0"
 JAR = SDK / "platforms/android-36/android.jar"
 BUNDLETOOL = Path("/opt/bundletool/bundletool.jar")
-VERSION = (7, "1.2.0")
+VERSION = (8, "1.3.0")
 KEYSTORE = Path.home() / ".android/hyperlinkfork.keystore"
 # Google Play knows the developer by this key. Lose it and only Google support can replace it.
 UPLOAD_KEY = Path.home() / ".android/hyperlinkfork-upload.keystore"
@@ -114,7 +114,7 @@ def manifest(filters, diag=False, extend=False):
          '<intent><action android:name="android.intent.action.VIEW"/><category android:name="android.intent.category.BROWSABLE"/><data android:scheme="http" android:host="*"/></intent>',
          *([f'<package android:name="{PKG}.more"/>'] if extend else []),
          '</queries>',
-         '<application android:label="@string/app_name" android:icon="@mipmap/icon" android:theme="@style/Main" android:allowBackup="false" android:enableOnBackInvokedCallback="true">',
+         '<application android:label="@string/app_name" android:icon="@mipmap/icon" android:theme="@style/Main" android:allowBackup="true" android:backupAgent=".Backup" android:fullBackupOnly="true" android:dataExtractionRules="@xml/backup" android:enableOnBackInvokedCallback="true">',
          '<activity android:name=".MainActivity" android:exported="true" android:windowSoftInputMode="stateHidden|adjustResize">',
          '<intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>',
          '</activity>',

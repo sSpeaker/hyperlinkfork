@@ -87,6 +87,13 @@ final class Extension {
 
     static boolean waiting(Context c) { return prefs(c).getBoolean("waiting", false); }
 
+    /** After a restore on another phone the extension itself is missing: the next pairing builds it again with the same apps. */
+    static void restored(Context c) {
+        Set<String> apps = prefs(c).getStringSet(APPS, Set.of());
+        if (available(c) && !apps.isEmpty() && !Rules.installed(c.getPackageManager(), PKG))
+            prefs(c).edit().putBoolean("waiting", true).putStringSet(PENDING, apps).commit();
+    }
+
     /** Builds, installs and approves the chosen apps. */
     static synchronized void install(Context c) throws IOException, GeneralSecurityException, InterruptedException {
         Map<String, Set<String>> apps = read(c, PENDING);

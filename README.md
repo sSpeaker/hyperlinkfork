@@ -22,6 +22,11 @@ The app lists every app that registered web domains and has two switches for eac
 | off | on | opens in the app |
 | off | off | opens in the browser, same tab |
 
+## Backup
+
+Android's own backup includes everything you chose: switches, remembered choices, address rules and the list of added apps.
+After a restore on another phone only [setup](#setup-on-the-phone) has to be done again; it also brings the added apps back.
+
 ## Build
 
     ./hyperlinkfork.py apk [FILE]    build/hyperlinkfork.apk for the apps in catalog.txt, plus FILE

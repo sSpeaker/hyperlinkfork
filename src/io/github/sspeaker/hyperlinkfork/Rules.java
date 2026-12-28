@@ -88,6 +88,21 @@ final class Rules {
                 : PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP);
     }
 
+    /** For the backup: the system keeps the switches and does not back them up. An app parked by sync() counts as on. */
+    static void saveSwitches(Context c) {
+        Set<String> parked = c.getSharedPreferences("rules", Context.MODE_PRIVATE).getStringSet("parked", Set.of()), off = new HashSet<>();
+        aliases(c).forEach((app, alias) -> { if (!asks(c, alias) && !parked.contains(app)) off.add(app); });
+        c.getSharedPreferences("switches", Context.MODE_PRIVATE).edit().putStringSet("off", off).commit();
+    }
+
+    /** Gives the saved switches back to the system. Apps that are not installed yet are left to sync(). */
+    static void restoreSwitches(Context c) {
+        Set<String> off = c.getSharedPreferences("switches", Context.MODE_PRIVATE).getStringSet("off", null);
+        if (off == null) return;
+        c.getSharedPreferences("rules", Context.MODE_PRIVATE).edit().remove("parked").commit();
+        aliases(c).forEach((app, alias) -> setAsks(c, alias, !off.contains(app)));
+    }
+
     /** Remembered instead of a package: the browser the link comes from. */
     static final String BROWSER = "browser";
 

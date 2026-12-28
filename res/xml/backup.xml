@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Everything the user chose. "setup" stays out: another phone does not know this phone's debugging key. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="sharedpref" path="always.xml" />
+        <include domain="sharedpref" path="addresses.xml" />
+        <include domain="sharedpref" path="switches.xml" />
+        <include domain="sharedpref" path="extension.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="sharedpref" path="always.xml" />
+        <include domain="sharedpref" path="addresses.xml" />
+        <include domain="sharedpref" path="switches.xml" />
+        <include domain="sharedpref" path="extension.xml" />
+    </device-transfer>
+</data-extraction-rules>

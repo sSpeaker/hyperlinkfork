@@ -114,7 +114,7 @@
     <string name="code_hint">Six digits</string>
     <string name="code_six">The code has six digits. Type it again.</string>
     <string name="code_wrong">The code did not match. Open “Pair device with pairing code” again and type the new code.</string>
-    <string name="about_text">HyperLinkFork %s\n\nAsks whether to open a link in the app or in the browser. Chrome hands over a link only when it leads to another site: links inside the site you are on, typed addresses and bookmarks stay in Chrome. It collects no data. The network permission is used only for automatic setup, to reach the debugging service of this phone.\n\nNot affiliated with the listed apps. Their names and icons belong to their owners.</string>
+    <string name="about_text">HyperLinkFork %s\n\nAsks whether to open a link in the app or in the browser. Chrome hands over a link only when it leads to another site: links inside the site you are on, typed addresses and bookmarks stay in Chrome. It collects no data. Your choices are included in Android’s own backup, if it is on. After moving to another phone only the setup has to be repeated.\n\nThe network permission is used only for automatic setup, to reach the debugging service of this phone.\n\nNot affiliated with the listed apps. Their names and icons belong to their owners.</string>
     <string name="setup_off">Wireless debugging was not found. Connect to Wi\u2011Fi, turn it on in developer options and try again.</string>
     <string name="diag">Diagnostics</string>
     <string name="diag_computer">Allow a computer</string>

@@ -1,0 +1,2 @@
+New icon.
+Android's own backup now includes your choices: switches, remembered choices, address rules and added apps. On a new phone only the setup has to be repeated.
