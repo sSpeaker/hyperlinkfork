@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+    <Toolbar android:id="@+id/toolbar" android:layout_width="match_parent" android:layout_height="?android:actionBarSize" android:title="@string/setup" />
+    <ScrollView android:id="@+id/steps" android:layout_width="match_parent" android:layout_height="match_parent" android:clipToPadding="false">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+            android:paddingHorizontal="20dp" android:paddingBottom="24dp">
+            <TextView android:id="@+id/status" style="@style/Text" android:layout_marginTop="8dp" />
+            <Button android:id="@+id/again" style="@style/Action" android:text="@string/setup_again" />
+            <LinearLayout android:id="@+id/automatic" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                <TextView style="@style/Heading" android:text="@string/setup_automatic" />
+                <TextView style="@style/Text" android:text="@string/setup_automatic_text" />
+                <TextView android:id="@+id/notify_text" style="@style/Text" />
+                <Button android:id="@+id/notify" style="@style/Action" android:text="@string/step_notify_button" />
+                <TextView android:id="@+id/developer_text" style="@style/Text" />
+                <Button android:id="@+id/developer" style="@style/Action" android:text="@string/step_developer_button" />
+                <TextView style="@style/Text" android:text="@string/step_wireless" />
+                <Button android:id="@+id/wireless" style="@style/Action" android:text="@string/step_wireless_button" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/manual" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                <TextView style="@style/Heading" android:text="@string/setup_manual" />
+                <TextView style="@style/Text" android:text="@string/setup_manual_text" />
+                <Button android:id="@+id/allow" style="@style/Action" android:text="@string/allow" />
+                <TextView style="@style/Heading" android:text="@string/setup_computer" />
+                <TextView style="@style/Text" android:text="@string/setup_computer_text" />
+                <TextView android:id="@+id/command" style="@style/Text" android:typeface="monospace" android:textSize="13sp" android:textIsSelectable="true" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

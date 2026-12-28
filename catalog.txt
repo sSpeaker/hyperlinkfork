@@ -1,0 +1,116 @@
+# Links covered by the published app (hyperlinkfork.py apk, aab). One line: package, then hosts; "host/path" limits it to a path prefix.
+# Hosts shared by several Google apps (www.google.com, docs.google.com, *.app.goo.gl) work only after automatic setup or the adb command:
+# Android refuses to let the user choose them by hand.
+# Ownership was checked with Google's Digital Asset Links API on 2026-12-27.
+com.adobe.reader acrobat.adobe.com adobeacrobat-alternate.app.link adobeacrobat.app.link documentcloud.adobe.com
+com.adobe.scan.android adobescan-alternate.app.link adobescan.app.link
+com.airbnb.android www.airbnb.com www.airbnb.es airbnb.com
+com.alibaba.aliexpresshd www.aliexpress.com es.aliexpress.com m.aliexpress.com a.aliexpress.com s.click.aliexpress.com best.aliexpress.com aliexpress.com *.aliexpress.com *.aliexpress.us aeappsa.onelink.me aliexpress.onelink.me aliexpress.sjv.io campaign.aliexpress.com feed.aliexpress.com fr.aliexpress.com ja.aliexpress.com m.aliexpress.us mbest.aliexpress.com pl.aliexpress.com sale.aliexpress.com web.aliexpress.com www.aliexpress.us
+com.alibaba.intl.android.apps.poseidon *.en.alibaba.com *.m.en.alibaba.com *.trustpass.alibaba.com app.alibaba.com arabic.alibaba.com biz.alibaba.com cashier.alibaba.com chinese.alibaba.com click.alibaba.com dutch.alibaba.com french.alibaba.com german.alibaba.com hebrew.alibaba.com hindi.alibaba.com indonesian.alibaba.com italian.alibaba.com japanese.alibaba.com korean.alibaba.com m-sale.alibaba.com m.alibaba.com m.arabic.alibaba.com m.chinese.alibaba.com m.dutch.alibaba.com m.french.alibaba.com m.german.alibaba.com m.hebrew.alibaba.com m.hindi.alibaba.com m.indonesian.alibaba.com m.italian.alibaba.com m.japanese.alibaba.com m.korean.alibaba.com m.portuguese.alibaba.com m.russian.alibaba.com m.spanish.alibaba.com m.thai.alibaba.com m.turkish.alibaba.com message.alibaba.com offer.alibaba.com portuguese.alibaba.com russian.alibaba.com sale.alibaba.com sao.alibaba.com spanish.alibaba.com thai.alibaba.com turkish.alibaba.com www.alibaba.com x.alibaba.com
+com.amazon.avod www.primevideo.com
+com.amazon.kindle leer.amazon.com.mx leer.amazon.es leggi.amazon.it ler.amazon.com.br lesen.amazon.de lezen.amazon.nl lire.amazon.fr read.amazon.ca read.amazon.co.jp read.amazon.co.uk read.amazon.com read.amazon.com.au read.amazon.in
+com.amazon.mShop.android.shopping www.amazon.es www.amazon.com www.amazon.de www.amazon.fr www.amazon.it www.amazon.co.uk www.amazon.pl www.amazon.nl amazon.es amazon.com amzn.to amzn.eu a.co affiliate-program.amazon.ae affiliate-program.amazon.co.uk affiliate-program.amazon.com affiliate-program.amazon.com.au affiliate-program.amazon.com.be affiliate-program.amazon.eg affiliate-program.amazon.ie affiliate-program.amazon.in affiliate-program.amazon.pl affiliate-program.amazon.sa affiliate-program.amazon.se affiliate-program.amazon.sg affiliate.amazon.co.jp afiliados.amazon.com.mx afiliados.amazon.es amz.onl amzn.asia associados.amazon.com.br associates.amazon.ca business.amazon.ca business.amazon.co.jp business.amazon.co.uk business.amazon.com business.amazon.com.mx business.amazon.de business.amazon.es business.amazon.fr business.amazon.it dl.amazon.ae dl.amazon.ca dl.amazon.co.jp dl.amazon.co.uk dl.amazon.co.za dl.amazon.com dl.amazon.com.au dl.amazon.com.be dl.amazon.com.br dl.amazon.com.mx dl.amazon.com.tr dl.amazon.de dl.amazon.eg dl.amazon.es dl.amazon.fr dl.amazon.ie dl.amazon.it dl.amazon.nl dl.amazon.pl dl.amazon.sa dl.amazon.se dl.amazon.sg gelirortakligi.amazon.com.tr getstarted.amazonfiretvapp.com health.amazon.com partenaires.amazon.fr partnernet.amazon.de partnernet.amazon.nl pharmacy.amazon.com programma-affiliazione.amazon.it www.amazon.ae www.amazon.ca www.amazon.co.jp www.amazon.co.za www.amazon.com.au www.amazon.com.be www.amazon.com.br www.amazon.com.mx www.amazon.com.tr www.amazon.eg www.amazon.ie www.amazon.sa www.amazon.se www.amazon.sg
+com.anthropic.claude claude.ai
+com.aspiro.tidal tidal.com
+com.audible.application audible.smart.link www.audible.ca www.audible.co.jp www.audible.co.uk www.audible.com www.audible.com.au www.audible.com.br www.audible.de www.audible.es www.audible.fr www.audible.in www.audible.it
+com.booking www.booking.com booking.com *.booking.cn *.booking.com booking.cn booking.onelink.me cars.booking.com flights.booking.com link.sg.booking.com pickup.taxi.booking.com s.sg.booking.com t.spe.booking.com taxi.booking.com taxis.booking.com www.booking.cn
+com.cabify.rider cabify.com
+com.calm.android calm.onelink.me calmcom.app.link www.calm.com
+com.deepl.mobiletranslator www.deepl.com
+com.discord discord.com discord.gg discordapp.com ptb.discord.com canary.discord.com *.discord.com discord.gift discord.new discordapp.onelink.me l.discord.com
+com.dropbox.android *.dropbox.com dbx.go.link debugdbx.go.link dropbox.com links.dropbox.com m.dropbox.com www.dropbox.com
+com.duolingo ar.duolingo.com cs.duolingo.com de.duolingo.com el.duolingo.com es.duolingo.com fr.duolingo.com gifting-subscriptions.duolingo.com hi.duolingo.com hu.duolingo.com invite.duolingo.com it.duolingo.com ja.duolingo.com ko.duolingo.com nl-nl.duolingo.com pl.duolingo.com pt.duolingo.com ro.duolingo.com ru.duolingo.com stories.duolingo.com th.duolingo.com tr.duolingo.com uk.duolingo.com vi.duolingo.com www.duolingo.com
+com.ebay.mobile www.ebay.es www.ebay.com www.ebay.de ebay.us *.ebay.at *.ebay.be *.ebay.ca *.ebay.ch *.ebay.co.uk *.ebay.com *.ebay.com.au *.ebay.com.hk *.ebay.com.my *.ebay.com.sg *.ebay.de *.ebay.es *.ebay.fr *.ebay.ie *.ebay.it *.ebay.nl *.ebay.ph *.ebay.pl ebay.ca ebay.co.uk ebay.com ebay.com.au ebay.de ebay.es ebay.fr ebay.io ebay.it ebay.mtag.io ebay.onelink.me m.ebay.com.au www.ebay.com.au
+com.einnovation.temu www.temu.com temu.com share.temu.com
+com.facebook.katana www.facebook.com facebook.com m.facebook.com fb.watch fb.me fb.audio fb.com fb.gg free.facebook.com m.fb.watch m.fbwat.ch mbasic.facebook.com mobile.facebook.com mtouch.facebook.com p.facebook.com touch.facebook.com web.facebook.com work.meta.com www.fb.audio www.fb.gg www.fb.me www.fb.watch www.fbwat.ch www.m.me x.facebook.com
+com.facebook.orca m.me www.messenger.com messenger.com msngr.com www.msngr.com
+com.flightradar24free fr24.com url2961.fr24.com www.flightradar24.com www.fr24.com
+com.github.android github.com *.ghe.com
+com.glovo glovoapp.com glovo-alternate.app.link glovo.app.link glovo.go.link link.glovoapp.com ufv9.adj.st
+com.google.android.apps.chromecast.app home.google.com madeby.google.com
+com.google.android.apps.docs drive.google.com icing.drive.google.com one.google.com spreadsheets.google.com
+com.google.android.apps.docs.editors.docs docs.google.com/document
+com.google.android.apps.docs.editors.sheets docs.google.com/spreadsheets
+com.google.android.apps.docs.editors.slides docs.google.com/presentation
+com.google.android.apps.googlevoice voice.google.com
+com.google.android.apps.kids.familylink familylink.google.com
+com.google.android.apps.labs.whisk flow.google.com labs.google
+com.google.android.apps.maps www.google.com/maps maps.google.com maps.app.goo.gl
+com.google.android.apps.messaging messages.google.com rbm.goog rcs.me
+com.google.android.apps.photos photos.google.com photos.app.goo.gl
+com.google.android.apps.tachyon meet.google.com d.meet dial.meet duo.google.com stream.meet.google.com t.meet tel.meet
+com.google.android.apps.translate translate.google.com
+com.google.android.apps.youtube.music music.youtube.com
+com.google.android.calendar calendar.google.com
+com.google.android.gm chat.google.com enterprise.google.com gmail.app.goo.gl mail.google.com workspace.google.com
+com.google.android.keep keep.google.com keep-sharing.google.com
+com.google.android.videos tv.google.com
+com.google.android.youtube www.youtube.com youtube.com m.youtube.com youtu.be
+com.gopro.smarty gopro.com
+com.idealista.android www.idealista.com
+com.imdb.mobile www.imdb.com
+com.ingka.ikea.app www.ikea.com
+com.instagram.android www.instagram.com instagram.com ig.me about.instagram.com aistudio.instagram.com applink.instagram.com help.instagram.com instagr.am
+com.instagram.barcelona www.threads.net www.threads.com threads.com
+com.letterboxd.letterboxd letterboxd.com
+com.lidl.eci.lidlplus www.lidl.es
+com.limebike lime.bike limebike-alternate.app.link limebike.app.link
+com.linkedin.android www.linkedin.com ae.linkedin.com af.linkedin.com al.linkedin.com ar.linkedin.com at.linkedin.com au.linkedin.com ba.linkedin.com bd.linkedin.com be.linkedin.com bg.linkedin.com bh.linkedin.com bo.linkedin.com br.linkedin.com ca.linkedin.com ch.linkedin.com cl.linkedin.com cn.linkedin.com co.linkedin.com cr.linkedin.com cy.linkedin.com cz.linkedin.com de.linkedin.com dk.linkedin.com do.linkedin.com dz.linkedin.com ec.linkedin.com ee.linkedin.com eg.linkedin.com es.linkedin.com fi.linkedin.com fr.linkedin.com gh.linkedin.com gr.linkedin.com gt.linkedin.com hk.linkedin.com hr.linkedin.com hu.linkedin.com ie.linkedin.com il.linkedin.com in.linkedin.com ir.linkedin.com is.linkedin.com it.linkedin.com jm.linkedin.com jo.linkedin.com jp.linkedin.com ke.linkedin.com kr.linkedin.com kw.linkedin.com kz.linkedin.com lb.linkedin.com linkedin.cn linkedinmobileapp.com lk.linkedin.com lt.linkedin.com lu.linkedin.com lv.linkedin.com ma.linkedin.com me.linkedin.com mk.linkedin.com mt.linkedin.com mu.linkedin.com mx.linkedin.com my.linkedin.com ng.linkedin.com nl.linkedin.com no.linkedin.com np.linkedin.com nz.linkedin.com om.linkedin.com pa.linkedin.com pe.linkedin.com ph.linkedin.com pk.linkedin.com pl.linkedin.com pr.linkedin.com pt.linkedin.com qa.linkedin.com ro.linkedin.com rs.linkedin.com ru.linkedin.com sa.linkedin.com se.linkedin.com sg.linkedin.com si.linkedin.com sk.linkedin.com sv.linkedin.com th.linkedin.com tn.linkedin.com tr.linkedin.com tt.linkedin.com tw.linkedin.com tz.linkedin.com ua.linkedin.com ug.linkedin.com uk.linkedin.com uy.linkedin.com ve.linkedin.com vn.linkedin.com www.linkedin.cn www.linkedinmobileapp.com za.linkedin.com zw.linkedin.com
+com.marmalade.tickettoride invites.bubbleplay.com
+com.mcdonalds.mobileapp links.mcdonaldsapps.com www.mcdonaldsapps.com
+com.medium.reader medium.com
+com.microsoft.office.powerpoint *.sharepoint-df.com *.sharepoint.com *.sharepoint.de 1drv.ms krs.microsoft.com onedrive.cloud.microsoft
+com.microsoft.teams engage.cloud.microsoft join.skype.com
+com.muba.anuncios www.milanuncios.com
+com.netflix.mediaclient www.netflix.com
+com.oculus.twilight *.oculus.com *.www.meta.com horizon.meta.com hz.me oculus.com quest.meta.com www.meta.com
+com.openai.chatgpt chat.com chat.openai.com chatgpt.com click.openai.com link.openai.com platform.openai.com r.openai.com s.openai.com u.email.openai.com www.chat.com www.chatgpt.com
+com.overlook.android.fing fing.app fing.dynalinks.app
+com.pinterest www.pinterest.com www.pinterest.es pin.it ar.pinterest.com at.pinterest.com au.pinterest.com br.pinterest.com ca.pinterest.com ch.pinterest.com cl.pinterest.com co.pinterest.com cz.pinterest.com de.pinterest.com dk.pinterest.com es.pinterest.com fi.pinterest.com fr.pinterest.com gr.pinterest.com hu.pinterest.com ie.pinterest.com in.pinterest.com it.pinterest.com jp.pinterest.com kr.pinterest.com mx.pinterest.com nl.pinterest.com no.pinterest.com nz.pinterest.com ph.pinterest.com pinterest.com pl.pinterest.com post.pinterest.com pt.pinterest.com ro.pinterest.com ru.pinterest.com se.pinterest.com sk.pinterest.com tr.pinterest.com uk.pinterest.com www.pinterest.at www.pinterest.ca www.pinterest.ch www.pinterest.cl www.pinterest.co.kr www.pinterest.co.uk www.pinterest.com.au www.pinterest.com.mx www.pinterest.de www.pinterest.dk www.pinterest.fr www.pinterest.ie www.pinterest.it www.pinterest.jp www.pinterest.nz www.pinterest.ph www.pinterest.pt www.pinterest.se za.pinterest.com
+com.plexapp.android click.plex.tv l.plex.tv links.plex.tv plex.smart.link watch.plex.tv
+com.quizlet.quizletandroid ablink.lifecycle.quizlet.com ablink.newsletter.quizlet.com quizlet.com quizlet.live quizlet.onelink.me www.quizlet.com www.quizlet.live
+com.quora.android www.quora.com
+com.reddit.frontpage www.reddit.com reddit.com old.reddit.com redd.it v.redd.it *.redd.it applink.reddit.com c.redditmail.com chat.reddit.com click.redditmail.com m.reddit.com mod.reddit.com new.reddit.com np.reddit.com reddit.onelink.me s.reddit.com
+com.ringapp en-uk.neighbours.ring.com neighbors.ring.com ring.com
+com.ryanair.cheapflights www.ryanair.com app.ryanair.com mntappdb.ryanair.com www.ryanairinflight.com
+com.samsung.ecomm.global.gbr applink.apps.samsung.com samsungshop.onelink.me shop.samsung.com www.samsung.com
+com.scee.psxandroid party.playstation.com playstation-alternate.app.link playstation.app.link profile.playstation.com store.playstation.com
+com.shazam.android www.shazam.com
+com.sixt.reservation www.sixt.at www.sixt.ch www.sixt.co.uk www.sixt.com www.sixt.de www.sixt.dk www.sixt.es www.sixt.fi www.sixt.fr www.sixt.ie www.sixt.it www.sixt.nl www.sixt.no www.sixt.se
+com.Slack *.slack-gov.com *.slack.com app.slack-gov.com app.slack.com go.slack-gov.com go.slack.com join.slack-gov.com join.slack.com
+com.soundcloud.android soundcloud.com on.soundcloud.com m.soundcloud.com sc.soundcloud.com soundcloud.app.goo.gl soundcloud.onelink.me ul.soundcloud.com
+com.Splitwise.SplitwiseMobile www.splitwise.com
+com.spotify.music open.spotify.com spotify.link
+com.strava www.strava.com strava.app.link
+com.tinder go.tinder.com link.tinder.com open.tinder.com tinder.com tinder.onelink.me
+com.touchtype.swiftkey share.swiftkey.com
+com.tripadvisor.tripadvisor www.tripadvisor.com www.tripadvisor.es
+com.twinkly api.twinkly.com app.twinkly.com s.twinkly.com twinkly.com www.twinkly.com
+com.twitter.android x.com www.x.com twitter.com www.twitter.com mobile.twitter.com call.x.com mobile.x.com
+com.ubercab m.uber.com business.uber.com health.uber.com partners.uber.com pass.uber.com plus.uber.com r.uber.com rides.sng.link trip.uber.com uberm.bttn.io wallet.uber.com x.uber.com
+com.ubercab.eats www.ubereats.com a.uber.com biz-eats.uber.com biz.uber.com e.uber.com eats.sng.link eats.uber.com mbiz.uber.com referrals.uber.com ubereats.com www.uber.com
+com.valvesoftware.android.steam.community store.steampowered.com steamcommunity.com s.team
+com.viber.voip invite.viber.com conf.viber.com connect.integration.viber.com connect.viber.com lenses.viber.com self-service-portal.viber.com unv.viber.com viber.me
+com.vitotechnology.StarWalk2Free cw3sy.app.goo.gl get.starwalk.space starwalk.space starwalk2free.page.link
+com.wallapop es.wallapop.com wallapop.com p.wallapop.com fr.wallapop.com it.wallapop.com pt.wallapop.com uk.wallapop.com www.wallapop.com
+com.waze www.waze.com waze.com *.waze.com www.gcp.wazestg.com
+com.whatsapp wa.me chat.whatsapp.com api.whatsapp.com call.whatsapp.com event.whatsapp.com v.whatsapp.com whatsapp.com www.whatsapp.com
+com.windyty.android go.windy.com windyty.onelink.me www.windy.com
+com.wizzair.WizzAirApp www.wizzair.com
+com.zhiliaoapp.musically www.tiktok.com tiktok.com vm.tiktok.com m.tiktok.com vt.tiktok.com app-va.tiktokv.com link.e.tiktok.com oec-api.tiktokv.com shop.tiktok.com t.tiktok.com tiktok.me us.tiktok.com vt.tik-global.com vt.tik-lol.com vt.tik-to.com vt.tikglobal.site vt.tikin.site vt.tiklol.com vt.tiklol.site vt.tikvideo.site vt.tokopedia.com vt.tt-best.com vt.tt-in.com vt.tt-lol.com vt.tt-mov.com vt.tt-video.com vt.ttbest.site vt.ttco.site vt.ttcool.site vt.ttin.site vt.ttlol.site vt.ttmov.site vt.ttnews.site www.tik-global.com www.tik-lol.com www.tik-to.com www.tikglobal.site www.tikin.site www.tiklol.com www.tiklol.site www.tiktokv.com www.tikvideo.site www.tt-best.com www.tt-in.com www.tt-lol.com www.tt-mov.com www.tt-video.com www.tt.fun www.tt.inc www.tt.site www.ttbest.site www.ttco.site www.ttcool.site www.ttin.site www.ttlol.site www.ttmov.site www.ttnews.site
+de.komoot.android api.komoot.de komoot.com komoot.de komoot.es komoot.fr komoot.it komoot.nl www.komoot.com www.komoot.de www.komoot.es www.komoot.fr www.komoot.it www.komoot.nl
+ee.mtakso.client bolt.eu bolt.sng.link
+fr.vinted www.vinted.es
+grit.storytel.app *.mofibo.com www.storytel.com
+io.homeassistant.companion.android my.home-assistant.io www.home-assistant.io
+org.telegram.messenger t.me telegram.me
+org.telegram.messenger.web t.me telegram.me
+org.thoughtcrime.securesms signal.me signal.group
+org.wikipedia www.wikipedia.org en.wikipedia.org es.wikipedia.org uk.wikipedia.org
+org.zwanoo.android.speedtest www.speedtest.net
+pl.lot.mobile apps.lot.com www.lot.com
+tv.twitch.android.app www.twitch.tv m.twitch.tv twitch.tv clips.twitch.tv
+ua.com.rozetka.shop rozetka.com.ua
+ua.prom.b2c prom.ua
+ua.slando www.olx.ua olx.ua
+us.zoom.videomeetings zoom.us us02web.zoom.us *.zoom.com *.zoom.us zoom.com

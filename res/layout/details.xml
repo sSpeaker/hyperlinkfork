@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+        android:paddingHorizontal="24dp" android:paddingTop="8dp">
+        <TextView android:id="@+id/result" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textSize="14sp" android:textColor="?android:colorAccent" />
+        <TextView android:id="@+id/setup" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:textSize="14sp" android:textColor="?android:textColorPrimary" />
+        <Switch android:id="@+id/ask" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:minHeight="52dp" android:text="@string/ask_title" android:textSize="16sp" />
+        <Switch android:id="@+id/own" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:minHeight="52dp" android:text="@string/own_title" android:textSize="16sp" />
+        <TextView android:id="@+id/own_note" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/own_note" android:textSize="13sp" android:textColor="?android:textColorSecondary" />
+        <Button android:id="@+id/allow" style="?android:borderlessButtonStyle" android:layout_width="wrap_content"
+            android:layout_height="48dp" android:layout_marginTop="8dp" android:layout_marginStart="-12dp"
+            android:text="@string/allow" android:textAllCaps="false" android:textColor="?android:colorAccent" />
+        <TextView android:id="@+id/hosts_title" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="20dp" android:textSize="14sp" android:textColor="?android:textColorPrimary" />
+        <TextView android:id="@+id/hosts" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="4dp" android:textIsSelectable="true" android:textSize="13sp" android:textColor="?android:textColorSecondary" />
+    </LinearLayout>
+</ScrollView>

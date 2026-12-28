@@ -1,0 +1,22 @@
+Tap a YouTube, Amazon or Discord link in Chrome and Android jumps straight into the app. HyperLinkFork asks first: open it in the app, or stay in the browser?
+
+- Works for links tapped inside Chrome, and in other apps that hand web links to Android
+- A switch for each app: ask, or leave its links alone
+- Shows which web addresses each installed app has registered
+- Covers more than 100 popular apps: YouTube, Google Maps, Amazon, Discord, Reddit, X, Instagram, Facebook, TikTok, Telegram, WhatsApp, Spotify, Netflix, eBay, AliExpress and more
+
+SETUP IS NEEDED ONCE
+Android gives a link only to the app that owns the site, so you have to allow HyperLinkFork to receive it too. There are three ways:
+- Automatic (Android 16): the app uses Wireless debugging, a developer option of your own phone. It connects only to this phone and runs one command, which approves its own links. You can turn the option off right after that.
+- By hand, in the system settings, for each app you choose
+- With a computer and adb
+
+GOOD TO KNOW
+- Other installed apps can be added on the phone (Android 16): the app builds a small extension package with their web addresses and installs it through Wireless debugging, only when you choose the apps and confirm.
+- An app installed after HyperLinkFork may keep its links until you change one system setting. HyperLinkFork tells you when that happens.
+- Links on the same site you are already browsing stay in the browser, as always in Chrome.
+
+PRIVACY
+No ads, no analytics, no accounts. HyperLinkFork sends nothing to anyone. The network permission is used only to reach the debugging service of your own phone during automatic setup.
+
+Not affiliated with the apps listed. Their names belong to their owners.
