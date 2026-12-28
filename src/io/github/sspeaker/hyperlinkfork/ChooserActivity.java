@@ -12,9 +12,12 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.provider.Browser;
 import android.util.Log;
+import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
+import android.widget.CheckBox;
+import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -77,9 +80,12 @@ public class ChooserActivity extends Activity {
             open(browser);
             return;
         }
+        String always = Rules.target(this, owner, uri);
+        if (Rules.BROWSER.equals(always) && browser != null) { open(browser); return; }
+        for (Target t : targets) if (t.pkg.equals(always)) { open(t); return; } // asks again if that app is gone
         if (browser != null) targets.add(browser);
         if (targets.isEmpty()) { finish(); return; }
-        ask(uri, targets);
+        ask(uri, targets, owner);
     }
 
     /** The browser the link was tapped in, otherwise the default one. */
@@ -97,7 +103,7 @@ public class ChooserActivity extends Activity {
         } catch (PackageManager.NameNotFoundException e) { return null; }
     }
 
-    private void ask(Uri uri, List<Target> targets) {
+    private void ask(Uri uri, List<Target> targets, String owner) {
         boolean night = (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
         int theme = night ? android.R.style.Theme_DeviceDefault_Dialog_Alert : android.R.style.Theme_DeviceDefault_Light_Dialog_Alert;
         AlertDialog.Builder b = new AlertDialog.Builder(this, theme);
@@ -112,12 +118,49 @@ public class ChooserActivity extends Activity {
                 return v;
             }
         };
+        String name = Rules.label(getPackageManager(), owner);
+        View box = LayoutInflater.from(b.getContext()).inflate(R.layout.remember, null);
+        CheckBox remember = box.findViewById(R.id.remember);
+        Spinner scope = box.findViewById(R.id.scope);
+        List<String> addresses = scopes(uri);
+        if (name != null) {
+            List<String> names = new ArrayList<>();
+            names.add(getString(R.string.scope_app, name));
+            for (String a : addresses) names.add(getString(a.indexOf('/') < 0 ? R.string.scope_site
+                    : a.equals(Rules.address(uri)) ? R.string.scope_page : R.string.scope_section, a));
+            ArrayAdapter<String> scopes = new ArrayAdapter<>(b.getContext(), android.R.layout.simple_spinner_item, names);
+            scopes.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+            scope.setAdapter(scopes);
+            remember.setOnCheckedChangeListener((v, on) -> scope.setVisibility(on ? View.VISIBLE : View.GONE));
+            b.setView(box);
+        }
         b.setTitle(getString(R.string.open_in, uri.getHost()))
-                .setAdapter(adapter, (d, i) -> open(targets.get(i)))
+                .setAdapter(adapter, (d, i) -> {
+                    Target t = targets.get(i);
+                    if (remember.isChecked()) {
+                        String target = t.component == null ? Rules.BROWSER : t.pkg;
+                        int at = scope.getSelectedItemPosition();
+                        if (at > 0) Rules.setAddress(this, addresses.get(at - 1), owner, target);
+                        else Rules.setAlways(this, owner, target);
+                        Toast.makeText(this, R.string.remembered, Toast.LENGTH_LONG).show();
+                    }
+                    open(t);
+                })
                 .setNeutralButton(R.string.settings, (d, i) -> startActivity(new Intent(this, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)))
                 .setNegativeButton(android.R.string.cancel, null)
                 .setOnDismissListener(d -> finish())
                 .show();
+    }
+
+    /** Addresses to offer, from the whole site to exactly this page. The app can hold any other one. */
+    private static List<String> scopes(Uri uri) {
+        String page = Rules.address(uri);
+        int host = page.indexOf('/'), section = host < 0 ? -1 : page.indexOf('/', host + 1);
+        List<String> out = new ArrayList<>();
+        if (host >= 0) out.add(page.substring(0, host));
+        if (section >= 0) out.add(page.substring(0, section));
+        out.add(page);
+        return out;
     }
 
     private void open(Target t) {

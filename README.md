@@ -10,13 +10,15 @@ After installing, the app has to be [set up](#setup-on-the-phone) once: Android 
 
 The app lists every app that registered web domains and has two switches for each:
 
-- **Ask where to open**: HyperLinkFork catches the app's links. Off = its filters are really removed, Android decides.
+- **HyperLinkFork handles links**: asks each time, or always opens the app or the browser. The dialog can remember the choice
+  for all links of the app, for a site, a section or one page. The app's card in the list changes these rules and adds others;
+  the longest matching address wins, then the rule for the whole app. Off = the filters are really removed, Android decides.
 - **App opens its own links**: the system's own setting. No normal app can change it for another one, so the switch shows
-  the real state and opens the system screen.
+  the real state and opens the system screen. Hidden after setup through adb: the choices above do the same.
 
-| Ask | Own links | A tapped link |
+| Handles | Own links | A tapped link |
 |---|---|---|
-| on | any | shows the dialog |
+| on | any | shows the dialog, or does what was remembered |
 | off | on | opens in the app |
 | off | off | opens in the browser, same tab |
 

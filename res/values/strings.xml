@@ -2,6 +2,27 @@
 <resources>
     <string name="app_name">HyperLinkFork</string>
     <string name="open_in">Open %s in</string>
+    <string name="remember">Remember</string>
+    <string name="remember_for">Remember for</string>
+    <string name="scope_app">For all %s links</string>
+    <string name="scope_site">For site %s</string>
+    <string name="scope_section">For section %s</string>
+    <string name="scope_page">For page %s</string>
+    <string name="addresses">Addresses with their own rule</string>
+    <string name="address_rule">%1$s\n%2$s</string>
+    <string name="address_add">Add address</string>
+    <string name="address_edit">Address rule</string>
+    <string name="address_note">Includes everything under this address. The longest matching address wins, then the rule for the whole app. Anything after “?” is ignored.</string>
+    <string name="address_wrong">Not an address of %s. See its domains in the list.</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <plurals name="address_count">
+        <item quantity="one">%1$s, %2$d address rule</item>
+        <item quantity="other">%1$s, %2$d address rules</item>
+    </plurals>
+    <string name="remembered">Remembered. You can change it in HyperLinkFork.</string>
+    <string name="always_app">Always in %s</string>
+    <string name="always_browser">Always in the browser</string>
     <string name="cannot_open">Cannot open %s</string>
     <string name="turned_off">%s is not accepting this link right now</string>
     <string name="not_this_page">%s does not open this page</string>
@@ -10,7 +31,7 @@
     <string name="search">Search apps or domains</string>
     <string name="empty">No apps found</string>
     <string name="and_more">%1$s and %2$d more</string>
-    <string name="ask_for">Ask for %s links</string>
+    <string name="ask_for">Handle %s links</string>
     <string name="ask_all">Ask for all shown</string>
     <string name="ask_none">Ask for none shown</string>
     <string name="result_ask">Asks every time</string>
@@ -18,9 +39,9 @@
     <string name="result_app">Opens in the app</string>
     <string name="result_browser">Opens in the browser</string>
     <string name="result_new">Not covered. %s</string>
-    <string name="ask_title">Ask where to open</string>
+    <string name="ask_title">HyperLinkFork handles links</string>
     <string name="own_title">App opens its own links</string>
-    <string name="own_note">Used when asking is off. Android changes this only on its own screen, which opens here.</string>
+    <string name="own_note">Used when HyperLinkFork does not handle the links. Android changes this only on its own screen, which opens here.</string>
     <plurals name="need_setup">
         <item quantity="one">%d app needs setup: Android must allow HyperLinkFork to receive its links.</item>
         <item quantity="other">%d apps need setup: Android must allow HyperLinkFork to receive their links.</item>
@@ -45,6 +66,7 @@
     <string name="allowed_hosts">Allowed: %1$d of %2$d domains</string>
     <string name="not_covered_hosts">Domains, not covered by HyperLinkFork</string>
     <string name="other_hosts">Not covered by HyperLinkFork. While “App opens its own links” is off, these open in the browser:</string>
+    <string name="other_hosts_android">Not covered by HyperLinkFork, Android decides:</string>
     <string name="add">Add apps</string>
     <string name="add_note">Choose apps to be asked about. HyperLinkFork reads their domains from Android, puts them into a small extension and installs it through Wireless debugging.\n\nBetter leave out banking and payment apps: a question in the middle of a sign-in can interrupt it.</string>
     <string name="add_select_all">All</string>

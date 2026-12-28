@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+        android:paddingHorizontal="24dp" android:paddingTop="8dp">
+        <EditText android:id="@+id/address" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:minHeight="48dp" android:inputType="textUri|textNoSuggestions" android:textSize="16sp" android:importantForAutofill="no" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8dp"
+            android:text="@string/address_note" android:textSize="13sp" android:textColor="?android:textColorSecondary" />
+        <RadioGroup android:id="@+id/choice" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <RadioButton android:id="@+id/choice_ask" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:minHeight="44dp" android:text="@string/result_ask" android:textSize="15sp" />
+            <RadioButton android:id="@+id/choice_app" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:minHeight="44dp" android:textSize="15sp" />
+            <RadioButton android:id="@+id/choice_browser" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:minHeight="44dp" android:text="@string/always_browser" android:textSize="15sp" />
+        </RadioGroup>
+    </LinearLayout>
+</ScrollView>

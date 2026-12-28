@@ -1,0 +1,3 @@
+The dialog can remember the choice: for all links of an app, for a site, a section or one page.
+Each app in the list shows its remembered rules. Change, add or delete them there.
+“App opens its own links” is hidden where setup through adb makes it unnecessary.

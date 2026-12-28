@@ -21,7 +21,7 @@ SDK = Path("/opt/android-sdk")
 BT = SDK / "build-tools/35.0.0"
 JAR = SDK / "platforms/android-36/android.jar"
 BUNDLETOOL = Path("/opt/bundletool/bundletool.jar")
-VERSION = (6, "1.1.0")
+VERSION = (7, "1.2.0")
 KEYSTORE = Path.home() / ".android/hyperlinkfork.keystore"
 # Google Play knows the developer by this key. Lose it and only Google support can replace it.
 UPLOAD_KEY = Path.home() / ".android/hyperlinkfork-upload.keystore"

@@ -8,6 +8,22 @@
             android:layout_marginTop="8dp" android:textSize="14sp" android:textColor="?android:textColorPrimary" />
         <Switch android:id="@+id/ask" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:minHeight="52dp" android:text="@string/ask_title" android:textSize="16sp" />
+        <RadioGroup android:id="@+id/choice" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <RadioButton android:id="@+id/choice_ask" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:minHeight="44dp" android:text="@string/result_ask" android:textSize="15sp" />
+            <RadioButton android:id="@+id/choice_app" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:minHeight="44dp" android:textSize="15sp" />
+            <RadioButton android:id="@+id/choice_browser" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:minHeight="44dp" android:text="@string/always_browser" android:textSize="15sp" />
+        </RadioGroup>
+        <LinearLayout android:id="@+id/addresses" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+            <TextView android:id="@+id/addresses_title" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="8dp" android:text="@string/addresses" android:textSize="14sp" android:textColor="?android:textColorPrimary" />
+            <LinearLayout android:id="@+id/address_list" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+            <Button android:id="@+id/address_add" style="?android:borderlessButtonStyle" android:layout_width="wrap_content"
+                android:layout_height="48dp" android:layout_marginStart="-12dp"
+                android:text="@string/address_add" android:textAllCaps="false" android:textColor="?android:colorAccent" />
+        </LinearLayout>
         <Switch android:id="@+id/own" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:minHeight="52dp" android:text="@string/own_title" android:textSize="16sp" />
         <TextView android:id="@+id/own_note" android:layout_width="match_parent" android:layout_height="wrap_content"

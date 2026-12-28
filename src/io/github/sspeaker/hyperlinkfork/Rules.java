@@ -14,6 +14,7 @@ import android.os.Bundle;
 
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
@@ -85,6 +86,51 @@ final class Rules {
     static void setAsks(Context c, ComponentName alias, boolean on) {
         c.getPackageManager().setComponentEnabledSetting(alias, on ? PackageManager.COMPONENT_ENABLED_STATE_DEFAULT
                 : PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP);
+    }
+
+    /** Remembered instead of a package: the browser the link comes from. */
+    static final String BROWSER = "browser";
+
+    /** Where links of this app always go: a package, BROWSER, or null to ask. */
+    static String always(Context c, String app) {
+        return app == null ? null : c.getSharedPreferences("always", Context.MODE_PRIVATE).getString(app, null);
+    }
+
+    static void setAlways(Context c, String app, String target) {
+        c.getSharedPreferences("always", Context.MODE_PRIVATE).edit().putString(app, target).apply();
+    }
+
+    /** Remembered for an address only: ask there, whatever the rule for the whole app says. */
+    static final String ASK = "ask";
+
+    /** A link as an address rule names it: host without www, then the path. Null if there is no host. */
+    static String address(Uri uri) {
+        String host = uri.getHost(), path = uri.getPath();
+        if (host == null || host.isEmpty()) return null;
+        return host.toLowerCase(Locale.ROOT).replaceFirst("^www\\.", "") + (path == null ? "" : path.replaceFirst("/+$", ""));
+    }
+
+    /** Address -> { app, target }. */
+    static Map<String, String[]> addresses(Context c) {
+        Map<String, String[]> out = new TreeMap<>();
+        c.getSharedPreferences("addresses", Context.MODE_PRIVATE).getAll().forEach((address, rule) -> out.put(address, ((String) rule).split(" ")));
+        return out;
+    }
+
+    /** A null target removes the rule. */
+    static void setAddress(Context c, String address, String app, String target) {
+        c.getSharedPreferences("addresses", Context.MODE_PRIVATE).edit().putString(address, target == null ? null : app + " " + target).apply();
+    }
+
+    /** Where this link goes: a package, BROWSER, or null to ask. The longest matching address wins, then the rule for the app. */
+    static String target(Context c, String app, Uri uri) {
+        String link = address(uri);
+        Map<String, String[]> rules = addresses(c);
+        for (String a = link; a != null; a = a.indexOf('/') < 0 ? null : a.substring(0, a.lastIndexOf('/'))) {
+            String[] rule = rules.get(a);
+            if (rule != null) return ASK.equals(rule[1]) ? null : rule[1];
+        }
+        return always(c, app);
     }
 
     static Intent view(Uri uri) {

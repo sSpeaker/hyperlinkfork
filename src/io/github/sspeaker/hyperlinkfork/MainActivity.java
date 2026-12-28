@@ -25,6 +25,8 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.ListView;
+import android.widget.RadioButton;
+import android.widget.RadioGroup;
 import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -44,7 +46,7 @@ public class MainActivity extends Activity {
     private static final class App {
         String pkg, label; Drawable icon; ComponentName alias; // alias is null for an app the build does not know
         Set<String> hosts = new TreeSet<>();
-        boolean more, asks, ownAllowed, ownActive, works; // works: Android really gives the links to HyperLinkFork
+        boolean more, asks, ownAllowed, ownActive, approved, works; // approved: by adb, not by hand; works: Android really gives the links to HyperLinkFork
         Set<String> declared = Set.of(), allowed = new TreeSet<>(); // domains HyperLinkFork asked for, and those it may receive
     }
 
@@ -143,16 +145,15 @@ public class MainActivity extends Activity {
             a.icon = info.loadIcon(pm);
             a.more = more.containsKey(pkg);
             a.asks = a.alias != null ? Rules.asks(this, a.alias) : a.more && Extension.asks(this, pkg);
-            boolean approved = false;
             a.declared = new TreeSet<>(declared.getOrDefault(pkg, Set.of()));
             a.declared.addAll(more.getOrDefault(pkg, Set.of()));
             for (String host : a.declared) {
                 int state = granted.getOrDefault(host, DomainVerificationUserState.DOMAIN_STATE_NONE);
                 if (state != DomainVerificationUserState.DOMAIN_STATE_NONE) a.allowed.add(host);
-                if (state == DomainVerificationUserState.DOMAIN_STATE_VERIFIED) approved = true;
+                if (state == DomainVerificationUserState.DOMAIN_STATE_VERIFIED) a.approved = true;
             }
             // An app that opens its own links wins over a manual permission, and over an approval older than the app.
-            a.works = a.asks && !a.allowed.isEmpty() && (!a.ownActive || approved && Rules.installTime(this, pkg) < (a.alias == null ? sinceMore : since));
+            a.works = a.asks && !a.allowed.isEmpty() && (!a.ownActive || a.approved && Rules.installTime(this, pkg) < (a.alias == null ? sinceMore : since));
             out.add(a);
         }
         Collator order = Collator.getInstance();
@@ -268,11 +269,63 @@ public class MainActivity extends Activity {
         if (a.more) Extension.setAsks(this, a.pkg, on);
     }
 
+    /** The remembered app is usually the owner of the links, but another one that opens them can be chosen too. */
+    private String name(App a, String target) {
+        String label = target.equals(a.pkg) ? a.label : Rules.label(getPackageManager(), target);
+        return label == null ? target : label;
+    }
+
+    private String describe(App a, String target) {
+        return Rules.ASK.equals(target) ? getString(R.string.result_ask) : Rules.BROWSER.equals(target) ? getString(R.string.always_browser)
+                : getString(R.string.always_app, name(a, target));
+    }
+
     private String result(App a) {
+        int rules = 0;
+        for (String[] rule : Rules.addresses(this).values()) if (rule[0].equals(a.pkg)) rules++;
+        String main = mainResult(a);
+        return a.works && rules > 0 ? getResources().getQuantityString(R.plurals.address_count, rules, main, rules) : main;
+    }
+
+    private String mainResult(App a) {
+        String always = Rules.always(this, a.pkg);
+        if (a.works && always != null) return describe(a, always);
         if (a.works) return a.allowed.size() < a.declared.size() ? getString(R.string.result_some, a.allowed.size(), a.declared.size())
-                : getString(a.ownAllowed ? R.string.result_ask : R.string.result_ask_own_off);
+                : getString(a.ownAllowed || a.approved ? R.string.result_ask : R.string.result_ask_own_off);
         String where = getString(a.ownActive ? R.string.result_app : R.string.result_browser);
         return !covered(a) ? getString(R.string.result_new, where) : a.asks ? getString(R.string.result_setup, where) : where;
+    }
+
+    /** Adds a rule for an address, or changes the given one. */
+    private void editAddress(App a, String old, String target) {
+        View v = getLayoutInflater().inflate(R.layout.address, null);
+        EditText field = v.findViewById(R.id.address);
+        field.setText(old != null ? old : a.declared.stream().filter(h -> !h.startsWith("*.")).min(java.util.Comparator.comparingInt(String::length)).orElse("").replaceFirst("^www\\.", "") + "/");
+        field.setSelection(field.length());
+        String app = target == null || target.equals(Rules.BROWSER) || target.equals(Rules.ASK) ? a.pkg : target;
+        ((RadioButton) v.findViewById(R.id.choice_app)).setText(getString(R.string.always_app, name(a, app)));
+        RadioGroup choice = v.findViewById(R.id.choice);
+        choice.check(Rules.ASK.equals(target) ? R.id.choice_ask : Rules.BROWSER.equals(target) ? R.id.choice_browser : R.id.choice_app);
+        AlertDialog.Builder b = new AlertDialog.Builder(this).setTitle(R.string.address_edit).setView(v)
+                .setPositiveButton(R.string.save, null).setNegativeButton(android.R.string.cancel, null);
+        if (old != null) b.setNeutralButton(R.string.delete, (d, w) -> { Rules.setAddress(this, old, a.pkg, null); reload(); });
+        AlertDialog dialog = b.show();
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(w -> { // stays open if the address is wrong
+            String typed = field.getText().toString().trim();
+            String address = Rules.address(Uri.parse(typed.contains("://") ? typed : "https://" + typed));
+            if (address == null || !owns(a, address)) { field.setError(getString(R.string.address_wrong, a.label)); return; }
+            int id = choice.getCheckedRadioButtonId();
+            if (old != null) Rules.setAddress(this, old, a.pkg, null);
+            Rules.setAddress(this, address, a.pkg, id == R.id.choice_ask ? Rules.ASK : id == R.id.choice_browser ? Rules.BROWSER : app);
+            dialog.dismiss();
+            reload();
+        });
+    }
+
+    /** HyperLinkFork only sees links of the declared domains, a rule for another one would never be used. */
+    private static boolean owns(App a, String address) {
+        String host = address.split("/")[0];
+        return a.declared.stream().anyMatch(d -> d.startsWith("*.") ? host.endsWith(d.substring(1)) || host.equals(d.substring(2)) : d.replaceFirst("^www\\.", "").equals(host));
     }
 
     private void showDetails(App a) {
@@ -284,6 +337,31 @@ public class MainActivity extends Activity {
         ask.setChecked(a.asks);
         ask.setEnabled(covered(a));
         ask.setOnCheckedChangeListener((b, on) -> setAsks(a, on));
+        String always = Rules.always(this, a.pkg), app = always == null || always.equals(Rules.BROWSER) ? a.pkg : always;
+        RadioGroup choice = v.findViewById(R.id.choice);
+        choice.setVisibility(a.asks ? View.VISIBLE : View.GONE);
+        ((RadioButton) v.findViewById(R.id.choice_app)).setText(getString(R.string.always_app, name(a, app)));
+        choice.check(always == null ? R.id.choice_ask : always.equals(Rules.BROWSER) ? R.id.choice_browser : R.id.choice_app);
+        choice.setOnCheckedChangeListener((g, id) -> {
+            Rules.setAlways(this, a.pkg, id == R.id.choice_ask ? null : id == R.id.choice_browser ? Rules.BROWSER : app);
+            result.setText(result(a));
+            adapter.notifyDataSetChanged();
+        });
+        v.findViewById(R.id.addresses).setVisibility(a.asks ? View.VISIBLE : View.GONE);
+        v.findViewById(R.id.address_add).setOnClickListener(b -> editAddress(a, null, null));
+        ViewGroup list = v.findViewById(R.id.address_list);
+        Rules.addresses(this).forEach((address, rule) -> {
+            if (!rule[0].equals(a.pkg)) return;
+            TextView row = new TextView(this);
+            row.setText(getString(R.string.address_rule, address, describe(a, rule[1])));
+            row.setTextSize(15);
+            row.setTextColor(result.getCurrentTextColor());
+            int gap = Math.round(8 * getResources().getDisplayMetrics().density);
+            row.setPadding(0, gap, 0, gap);
+            row.setOnClickListener(b -> editAddress(a, address, rule[1]));
+            list.addView(row);
+        });
+        v.findViewById(R.id.addresses_title).setVisibility(list.getChildCount() > 0 ? View.VISIBLE : View.GONE);
         boolean partly = a.asks && a.allowed.size() < a.declared.size();
         TextView steps = v.findViewById(R.id.setup);
         steps.setVisibility(a.asks && !a.works ? View.VISIBLE : View.GONE);
@@ -291,8 +369,15 @@ public class MainActivity extends Activity {
         Button allow = v.findViewById(R.id.allow);
         allow.setVisibility(partly ? View.VISIBLE : View.GONE);
         allow.setOnClickListener(b -> openByDefault(getPackageName()));
+        Set<String> rest = new TreeSet<>(a.hosts);
+        rest.removeIf(h -> a.declared.contains(h) || h.startsWith("*.") && a.declared.stream().anyMatch(d -> d.endsWith(h.substring(1))));
         Switch own = v.findViewById(R.id.own);
         own.setChecked(a.ownAllowed);
+        // After setup through adb the choices above replace this setting, except for an app that is newer than HyperLinkFork
+        // and for domains HyperLinkFork does not cover, if the setting keeps them out of the app.
+        boolean needed = !covered(a) || !a.approved || a.asks && !a.works || !a.ownAllowed && !rest.isEmpty();
+        own.setVisibility(needed ? View.VISIBLE : View.GONE);
+        v.findViewById(R.id.own_note).setVisibility(needed ? View.VISIBLE : View.GONE);
         // Android lets no normal app change this for another one, so the system screen opens.
         own.setOnClickListener(b -> {
             own.setChecked(a.ownAllowed);
@@ -300,10 +385,8 @@ public class MainActivity extends Activity {
         });
         StringBuilder text = new StringBuilder();
         for (String host : a.declared) text.append(a.allowed.contains(host) ? "\u2713 " : "\u2013 ").append(host).append('\n');
-        Set<String> rest = new TreeSet<>(a.hosts);
-        rest.removeIf(h -> a.declared.contains(h) || h.startsWith("*.") && a.declared.stream().anyMatch(d -> d.endsWith(h.substring(1))));
         if (!rest.isEmpty()) {
-            if (covered(a)) text.append('\n').append(getString(R.string.other_hosts)).append('\n');
+            if (covered(a)) text.append('\n').append(getString(needed ? R.string.other_hosts : R.string.other_hosts_android)).append('\n');
             text.append(String.join("\n", rest));
         }
         ((TextView) v.findViewById(R.id.hosts_title)).setText(!covered(a) ? getString(R.string.not_covered_hosts)
@@ -373,7 +456,7 @@ public class MainActivity extends Activity {
         else if (item.getItemId() == 4) startActivity(new Intent(this, SetupActivity.class));
         else {
             boolean on = item.getItemId() == 1;
-            for (App a : shown) if (covered(a)) store(a, on);
+            for (App a : shown) if (covered(a)) { store(a, on); if (on) Rules.setAlways(this, a.pkg, null); }
             reload();
         }
         return true;
