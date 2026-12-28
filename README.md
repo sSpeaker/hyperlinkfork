@@ -1,7 +1,7 @@
 # HyperLinkFork
 
 Asks "app or browser?" when a web link that belongs to an installed app is tapped, also inside Chrome. Android 12+.
-No ads, no tracking, no servers. [Download the APK](https://github.com/sSpeaker/hyperlinkfork/releases/latest) · [Privacy](PRIVACY.md)
+No ads, no tracking, no servers. [Download the APK](https://github.com/sSpeaker/hyperlinkfork/releases/latest) · [F-Droid repository](https://sspeaker.github.io/hyperlinkfork/) · [Privacy](PRIVACY.md)
 
 <img src="docs/dialog.png" width="240"> <img src="docs/apps.png" width="240"> <img src="docs/details.png" width="240">
 
